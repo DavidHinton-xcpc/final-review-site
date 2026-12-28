@@ -209,15 +209,20 @@ mark { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3px; 
   .mm-wrap { padding: 8px 6px; margin: 10px 0; }
   .mm-svg { width: 100%; height: auto; }
   .table-wrap, .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; }
-  th, td { white-space: normal; word-break: break-word; }
-  table { display: table; }
-  td:first-child, th:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; }
   .geo-grid img { max-width: 100%; height: auto; }
   .sidebar { width: min(82vw, 290px); }
   .flash-grid { grid-template-columns: 1fr; }
   .grid-cards { grid-template-columns: 1fr; }
   .card-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 700px) {
+  .mm-inner { min-width: 1166px; }
+  .mm-svg { min-width: 1166px; width: 100%; height: auto; }
+  .table-wrap, .table-scroll, .table-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { display: table; width: 100%; min-width: 620px; }
+  th, td { white-space: normal; word-break: break-word; }
+  td:first-child, th:first-child { position: static; }
 }
 </style>
 
