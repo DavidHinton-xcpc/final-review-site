@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>英语写作 · 英文信件格式</title>
+<title>英语写作 · 英文正式书信格式</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--blue:#1d4ed8;--blue-bg:#eff6ff;--blue-bd:#bfdbfe;--amber:#92400e;--amber-bg:#fef3c7;--green:#166534;--green-bg:#dcfce7;--paper:#fffdf7;--paper-bd:#e5dcc3}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--blue:#1d4ed8;--blue-bg:#eff6ff;--blue-bd:#bfdbfe;--amber:#92400e;--amber-bg:#fef3c7;--paper:#fffdf7;--paper-bd:#e5dcc3}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
@@ -24,29 +24,25 @@ p{margin:6px 0}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--amber-bg);color:var(--amber);margin-bottom:6px}
 .note{font-size:13px;color:var(--muted)}
 code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:13px;color:#0f2f6b}
+.hi{color:var(--amber);font-weight:700}
 
-/* 结构化信件版面：桌面真实对齐，移动端自动左对齐 */
+/* 结构化书信版面：桌面真实对齐，移动端自动左对齐并加行标签 */
 .letter{background:var(--paper);border:1px solid var(--paper-bd);border-radius:8px;padding:16px 20px;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.75;margin:10px 0;overflow-wrap:anywhere}
-.letter .l-row{margin:0}
-.letter .l-row.right{text-align:right}
 .letter .l-block{margin:0 0 14px}
 .letter .l-block p{margin:0}
-.letter .l-block.right p{text-align:right}
+.letter .l-block.right p,.letter .l-row.right,.letter .l-close.right,.letter .l-sign.right{text-align:right}
 .letter .l-para{margin:0 0 14px}
 .letter .l-para.indent{padding-left:2.6em}
 .letter .l-close{margin:0 0 36px}
-.letter .l-close.right{text-align:right}
 .letter .l-sign{margin:0}
-.letter .l-sign.right{text-align:right}
 .letter .lbl{display:none;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:#92400e;background:#fef3c7;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
 
-/* Memo 头部：grid 两列，窄屏也不错位 */
-.memo-head{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:6px 10px;margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid #d97706;font-family:Georgia,"Times New Roman",serif;font-size:14.5px}
-.memo-head .k{font-weight:700;letter-spacing:.04em;color:#92400e}
-.memo-head .v{overflow-wrap:anywhere}
-.memo-title{font-family:Georgia,serif;font-weight:700;font-size:18px;letter-spacing:.08em;text-align:center;margin:0 0 14px;color:#92400e}
+/* 顺序条 */
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.order span{background:var(--blue-bg);border:1px solid var(--blue-bd);color:#0f2f6b;border-radius:6px;padding:4px 9px;font-size:13px;font-weight:600}
+.order i{color:var(--muted);font-style:normal}
 
-/* 定义列表：替代宽表格，移动端友好 */
+/* 定义列表：移动端友好 */
 dl.kv{margin:8px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
 dl.kv>div{border-top:1px solid var(--line)}
 dl.kv>div:first-child{border-top:0}
@@ -54,13 +50,13 @@ dl.kv dt{padding:8px 12px 2px;font-weight:700;font-size:13.5px;color:#0f2f6b;bac
 dl.kv dd{margin:0;padding:2px 12px 9px;font-size:14px;overflow-wrap:anywhere}
 dl.kv>div:nth-child(even) dt,dl.kv>div:nth-child(even) dd{background:#fafcff}
 
-/* 格式对照卡片 */
-.fmt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+/* 版式对照卡片 */
+.fmt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
 .fmt{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
 .fmt h4{margin:0 0 8px;font-size:15px;color:var(--blue)}
 .fmt ul{margin:0;padding-left:18px;font-size:13.5px}
 .fmt li{margin:3px 0}
-.hi{color:var(--amber);font-weight:700}
+.fmt.pick{border:2px solid #f59e0b;background:#fffdf5}
 ul,ol{margin:6px 0;padding-left:20px}
 li{margin:4px 0}
 
@@ -72,14 +68,13 @@ li{margin:4px 0}
   main{padding:12px 10px 48px}
   h2{font-size:17px;margin:22px 0 8px}
   .card{padding:12px 12px}
-  /* 取消右对齐与硬缩进，全部左对齐并加行标签 */
   .letter{padding:12px 12px;font-size:13.5px;line-height:1.7}
-  .letter .l-row.right,.letter .l-block.right p,.letter .l-close.right,.letter .l-sign.right{text-align:left}
-  .letter .l-para.indent{padding-left:0;border-left:2px solid #e5dcc3;padding-left:8px}
+  .letter .l-block.right p,.letter .l-row.right,.letter .l-close.right,.letter .l-sign.right{text-align:left}
+  .letter .l-para.indent{padding-left:8px;border-left:2px solid #e5dcc3}
   .letter .lbl{display:inline-block}
   .letter .l-close{margin-bottom:18px}
-  .memo-head{grid-template-columns:5.2em minmax(0,1fr);gap:5px 6px;font-size:13.5px}
-  .memo-title{font-size:16px}
+  .order{gap:4px}
+  .order span{font-size:12px;padding:3px 7px}
   dl.kv dt{padding:7px 10px 2px}
   dl.kv dd{padding:2px 10px 8px}
 }
@@ -88,191 +83,154 @@ li{margin:4px 0}
 </head>
 <body>
 <header>
-<h1>英语写作 · 英文信件格式</h1>
+<h1>英语写作 · 英文正式书信格式</h1>
 <nav>
-<a class="hot" href="#memo">★ 备忘录 Memo（重点）</a>
-<a href="#parts">组成部分</a>
+<a class="hot" href="#core">★ 双地址书信（重点）</a>
+<a href="#parts">7 个组成部分</a>
 <a href="#block">齐头式</a>
 <a href="#semiblock">半齐头式</a>
 <a href="#modified">改良齐头式</a>
 <a href="#indented">缩进式</a>
-<a href="#note">便条 Note</a>
-<a href="#email">电子邮件</a>
-<a href="#compare">对照</a>
+<a href="#identify">辨认你考过的那种</a>
+<a href="#other">Email / Note / Memo</a>
 </nav>
 </header>
 <main>
 
-<h2 class="hot" id="memo">一、★ 重点：备忘录 Memo（Memorandum）</h2>
+<h2 class="hot" id="core">一、★ 重点：带「寄件人 + 收件人」完整地址邮编的正式书信</h2>
 <div class="card hot">
-<p><span class="tag">考过 · 开头就有「收件人 / 寄件人」的书面格式</span></p>
-<p>这种格式<strong>不是普通信件</strong>，而是<strong>备忘录 Memo</strong>：开头没有称呼和敬语，直接并列写出 <code>TO / FROM / DATE / SUBJECT</code> 四项，相当于把收件人、寄件人放在最前面。</p>
+<p><span class="tag">考过 · 开头含寄件人与收件人，都要写地址和邮编</span></p>
+<p>这就是<strong>正式书信（Formal Letter）</strong>。最开头依次是<span class="hi">寄信人地址（含邮编）</span>和<span class="hi">收信人地址（含邮编）</span>，中间夹日期；然后才是称呼、正文、结尾敬语、签名。</p>
 
-<h3>标准头部（顺序固定）</h3>
+<h3>开头固定顺序（别把两者弄反）</h3>
+<div class="order">
+<span>① 寄信人地址 + 邮编</span><i>→</i><span>② 日期</span><i>→</i><span>③ 收信人地址 + 邮编</span><i>→</i><span>④ 称呼</span>
+</div>
 <dl class="kv">
-<div><dt>TO:</dt><dd>收件人（姓名 + 职位 / 部门），如 <code>Dr. Robert Smith, Dean of Studies</code>；也可写职位或群体 <code>All Faculty Members</code></dd></div>
-<div><dt>FROM:</dt><dd>寄件人（姓名 + 职位 / 部门），如 <code>Li Ming, Student Representative</code></dd></div>
-<div><dt>DATE:</dt><dd>日期，美式 <code>October 24, 2026</code> / 英式 <code>24 October 2026</code></dd></div>
-<div><dt>SUBJECT:</dt><dd>主题，一句话点明事由，如 <code>Proposal for a New Reading Room</code>（<strong>必写，不加句号</strong>）</dd></div>
+<div><dt>① Sender's Address 寄信人地址</dt><dd>写在最上方，<strong>只写地址不写自己姓名</strong>（姓名在签名处）。自下而上还是自上而下：门牌与街道 → 城市、州/省 + 邮编 → 国家。例：<code>123 Maple Street</code> / <code>Springfield, IL 62704</code> / <code>USA</code>（62704 即 Zip Code）。</dd></div>
+<div><dt>② Date 日期</dt><dd>美式 <code>October 24, 2026</code>；英式 <code>24 October 2026</code>。不缩写、不写 10/24/2026。位置跟寄信人地址同侧（都靠左或都靠右）。</dd></div>
+<div><dt>③ Inside Address 收信人地址</dt><dd>姓名 + 职位 + 机构 + 街道 + 城市州/省 + 邮编 + 国家，<strong>必须完整写出</strong>，即使题目只给了机构名也要补齐合理信息。例：<code>Ms. Jane Carter</code> / <code>Admissions Office</code> / <code>Greenfield University</code> / <code>500 College Avenue</code> / <code>Boston, MA 02115</code> / <code>USA</code>。</dd></div>
 </dl>
-<p class="note">有的教材把 <code>DATE</code> 放在第一行或把标题写成 <code>MEMORANDUM / MEMO</code>，但 <strong>TO → FROM → DATE → SUBJECT</strong> 是最标准的顺序；四项均顶格、左对齐，标签大写加冒号。</p>
+<p class="note">邮编位置速记：美式 <code>城市, 州缩写 五位邮编</code>（<code>Boston, MA 02115</code>）；英式 <code>城市 邮编</code>（<code>London SW1A 1AA</code>）；中国 <code>城市 六位邮编</code>（<code>Nanjing 210037</code>）。</p>
 
-<h3>正文与落款规则（和信件最大的区别）</h3>
-<ul>
-<li><strong>不写称呼</strong>（没有 Dear …）、<strong>不写结尾敬语</strong>（没有 Yours sincerely）、<strong>一般不正式签名</strong>；需要时可在正文末尾直接写姓名或姓名首字母。</li>
-<li>正文顶格（不缩进），段间空一行，开门见山：<strong>目的 → 事实/建议 → 请求或行动</strong>，通常 1–3 段，语气简洁客观。</li>
-<li>易错提醒：不要把 <code>To / From</code> 写成地址块，也不要补 <code>Dear Sir or Madam,</code> 和 <code>Sincerely,</code>。</li>
-</ul>
-
+<h3>完整范例（齐头式，双地址齐全）</h3>
 <div class="letter">
-<div class="memo-title">MEMORANDUM</div>
-<div class="memo-head">
-<span class="k">TO:</span><span class="v">Dr. Robert Smith, Dean of Studies</span>
-<span class="k">FROM:</span><span class="v">Li Ming, President of the Student Union</span>
-<span class="k">DATE:</span><span class="v">October 24, 2026</span>
-<span class="k">SUBJECT:</span><span class="v">Proposal for an Extended Library Reading Room</span>
+<div class="l-block"><p><span class="lbl">① 寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">② 日期</span>October 24, 2026</p></div>
+<div class="l-block"><p><span class="lbl">③ 收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">④ 称呼</span>Dear Ms. Carter,</p></div>
+<p class="l-para"><span class="lbl">⑤ 正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
+<p class="l-para">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
+<p class="l-para">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
+<p class="l-close"><span class="lbl">⑥ 敬语</span>Yours sincerely,</p>
+<p class="l-sign"><span class="lbl">⑦ 签名</span>Li Ming</p>
 </div>
-<p class="l-para">I am writing to propose extending the opening hours of the university library reading room during the examination period, from 10 p.m. to midnight.</p>
-<p class="l-para">A survey of 320 students shows that over 70% support this change, as the current closing time leaves limited quiet study space in the evenings. Two student volunteers per evening could assist librarians, so additional staffing costs would be minimal.</p>
-<p class="l-para">I would appreciate it if you could consider this proposal and let me know your decision by November 5. Thank you for your time.</p>
-<p class="l-sign">Li Ming</p>
-</div>
-<p class="note">移动端为便于阅读已压缩留白；实际书写时四项头部左对齐、正文顶格分段即可。</p>
+<p class="note">手机端已改为左对齐 + 中文行标签；实际卷面按所选版式对齐即可。</p>
 </div>
 
-<h2 id="parts">二、普通信件的 7 个组成部分</h2>
+<h2 id="parts">二、正式书信的 7 个组成部分</h2>
 <div class="card">
 <dl class="kv">
-<div><dt>1. Sender's Address 寄信人地址</dt><dd>正式信写在最上方，不含姓名（姓名在签名处）。顺序：门牌/街道 → 城市、州/省、邮编 → 国家；齐头式左对齐，缩进式/改良齐头式右对齐。</dd></div>
-<div><dt>2. Date 日期</dt><dd>美式 <code>October 24, 2026</code>；英式 <code>24 October 2026</code>。不缩写、不写成 10/24/2026；位置与寄信人地址同侧。</dd></div>
-<div><dt>3. Inside Address 收信人地址</dt><dd>姓名 + 职位 + 机构 + 街道 + 城市州邮编 + 国家，顶格写。题目未给地址时可按合理信息补写或照抄题干。</dd></div>
-<div><dt>4. Salutation 称呼</dt><dd>顶格，美式加逗号、英式正式加冒号。不知姓名 <code>Dear Sir or Madam,</code> / <code>To Whom It May Concern,</code>；知姓名 <code>Dear Mr. Smith,</code> / <code>Dear Dr. Brown,</code> / <code>Dear Ms. Chen,</code>（婚否不明用 Ms.）；熟人 <code>Dear Tom,</code>。</dd></div>
-<div><dt>5. Body 正文</dt><dd>2–3 段：写信目的 → 具体说明 → 期待回复/致谢。齐头式段间空行不缩进，缩进式每段首行缩进约 5 个空格。</dd></div>
+<div><dt>1. Sender's Address 寄信人地址</dt><dd>门牌街道 → 城市州省 + 邮编 → 国家；不含姓名；与日期同侧。</dd></div>
+<div><dt>2. Date 日期</dt><dd><code>October 24, 2026</code> / <code>24 October 2026</code>；与寄信人地址同侧，中间空一行。</dd></div>
+<div><dt>3. Inside Address 收信人地址</dt><dd>姓名 + 职位 + 单位 + 街道 + 城市州省 + 邮编 + 国家；顶格写。</dd></div>
+<div><dt>4. Salutation 称呼</dt><dd>顶格，美式逗号、英式正式冒号。不知姓名 <code>Dear Sir or Madam,</code> / <code>To Whom It May Concern,</code>；知姓名 <code>Dear Mr. Smith,</code> / <code>Dear Dr. Brown,</code> / <code>Dear Ms. Chen,</code>（婚否不明用 Ms.）；熟人 <code>Dear Tom,</code>。</dd></div>
+<div><dt>5. Body 正文</dt><dd>2–3 段：写信目的 → 具体说明 → 期待回复 / 致谢。对齐方式按版式决定（见下四种）。</dd></div>
 <div><dt>6. Complimentary Close 结尾敬语</dt><dd>知姓名 <code>Yours sincerely,</code>；不知姓名（英式）<code>Yours faithfully,</code>；美式通用 <code>Sincerely,</code> / <code>Yours truly,</code>；半正式 <code>Best regards,</code> / <code>Kind regards,</code>；亲友 <code>Love,</code>。</dd></div>
-<div><dt>7. Signature 签名</dt><dd>敬语下空 2–3 行手写签名，下写打印全名，公务信可附职位；附件写 <code>Enc.</code>，抄送写 <code>cc:</code>。</dd></div>
+<div><dt>7. Signature 签名</dt><dd>敬语下空 2–3 行手写签名，下写打印全名；公务信可附职位；附件 <code>Enc.</code>，抄送 <code>cc:</code>。</dd></div>
 </dl>
-<p class="note">与 Memo 区分：普通信件有「称呼 + 敬语」，地址是完整多行的；Memo 开头是 <code>TO / FROM / DATE / SUBJECT</code> 四行标签，无称呼无敬语。</p>
 </div>
 
-<h2 id="block">三、书面格式 1：齐头式 / 全齐头式（Block Format）</h2>
+<h2 id="identify">三、辨认你考过的是哪一种（关键只看两件事）</h2>
 <div class="card">
-<p><span class="tag">最常用 · 考试首选 · 商务正式</span></p>
-<p><strong>规则：</strong>所有部分<strong>一律左对齐</strong>、不缩进，各部分之间空一行。</p>
-<div class="letter">
-<div class="l-block"><p><span class="lbl">寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
-<div class="l-row"><span class="lbl">日期</span>October 24, 2026</div>
-<div class="l-block"><p><span class="lbl">收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
-<div class="l-row"><span class="lbl">称呼</span>Dear Ms. Carter,</div>
-<p class="l-para"><span class="lbl">正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
-<p class="l-para">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
-<p class="l-para">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
-<p class="l-close"><span class="lbl">敬语</span>Yours sincerely,</p>
-<p class="l-sign"><span class="lbl">签名</span>Li Ming</p>
-</div>
-</div>
-
-<h2 id="semiblock">四、书面格式 2：半齐头式（Semi-block Format）</h2>
-<div class="card">
-<p><span class="tag">商务正式 · 齐头式的变体</span></p>
-<p><strong>规则：</strong>与齐头式唯一区别是<strong>正文各段首行缩进</strong>；其余全部左对齐。</p>
-<div class="letter">
-<div class="l-block"><p><span class="lbl">寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
-<div class="l-row"><span class="lbl">日期</span>October 24, 2026</div>
-<div class="l-block"><p><span class="lbl">收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
-<div class="l-row"><span class="lbl">称呼</span>Dear Ms. Carter,</div>
-<p class="l-para indent"><span class="lbl">正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
-<p class="l-para indent">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
-<p class="l-para indent">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
-<p class="l-close"><span class="lbl">敬语</span>Yours sincerely,</p>
-<p class="l-sign"><span class="lbl">签名</span>Li Ming</p>
-</div>
-</div>
-
-<h2 id="modified">五、书面格式 3：改良齐头式（Modified Block Format）</h2>
-<div class="card">
-<p><span class="tag">英美商务常用</span></p>
-<p><strong>规则：</strong><span class="hi">寄信人地址、日期、结尾敬语、签名右对齐</span>；收信人地址、称呼、正文左对齐，段落不缩进。</p>
-<div class="letter">
-<div class="l-block right"><p><span class="lbl">寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
-<div class="l-row right"><span class="lbl">日期</span>October 24, 2026</div>
-<div class="l-block"><p><span class="lbl">收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
-<div class="l-row"><span class="lbl">称呼</span>Dear Ms. Carter,</div>
-<p class="l-para"><span class="lbl">正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
-<p class="l-para">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
-<p class="l-para">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
-<p class="l-close right"><span class="lbl">敬语</span>Yours sincerely,</p>
-<p class="l-sign right"><span class="lbl">签名</span>Li Ming</p>
-</div>
-<p class="note">手机端已自动改为左对齐 + 行标签，方便看结构；卷面书写时按“右对齐”规则即可。</p>
-</div>
-
-<h2 id="indented">六、书面格式 4：缩进式 / 传统式（Indented Format）</h2>
-<div class="card">
-<p><span class="tag">传统私人信 / 旧式正式信</span></p>
-<p><strong>规则：</strong>寄信人地址、日期、敬语、签名<span class="hi">右对齐</span>；收信人地址、称呼左对齐；<span class="hi">正文每段首行缩进</span>。</p>
-<div class="letter">
-<div class="l-block right"><p><span class="lbl">寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
-<div class="l-row right"><span class="lbl">日期</span>October 24, 2026</div>
-<div class="l-block"><p><span class="lbl">收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
-<div class="l-row"><span class="lbl">称呼</span>Dear Ms. Carter,</div>
-<p class="l-para indent"><span class="lbl">正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
-<p class="l-para indent">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
-<p class="l-para indent">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
-<p class="l-close right"><span class="lbl">敬语</span>Yours sincerely,</p>
-<p class="l-sign right"><span class="lbl">签名</span>Li Ming</p>
-</div>
-</div>
-
-<h2 id="note">七、便条 / 留言条（Note / Message）</h2>
-<div class="card">
-<p>也常带 <code>To / From / Date</code>，但比 Memo 更短、更私人，<strong>可有称呼和简单落款</strong>，用于请假、约会、转告等；不需要完整地址与敬语。</p>
-<div class="letter">
-<div class="l-row"><span class="lbl">日期</span>October 24</div>
-<div class="l-row"><span class="lbl">称呼</span>Dear Prof. Wang,</div>
-<p class="l-para"><span class="lbl">正文</span>I am afraid I cannot attend today's lecture because of a sudden fever. Could you please let me know what I should read for next week? Thank you very much.</p>
-<p class="l-sign right"><span class="lbl">落款</span>Li Ming</p>
-</div>
-</div>
-
-<h2 id="email">八、电子邮件（Email）</h2>
-<div class="card">
-<p>表头用 <code>To / From / Subject</code> 取代地址块，正文左对齐、不缩进，比正式信简洁。</p>
-<dl class="kv">
-<div><dt>To:</dt><dd>收件人邮箱，多人用逗号分隔</dd></div>
-<div><dt>From:</dt><dd>发件人邮箱（系统自动填）</dd></div>
-<div><dt>Subject:</dt><dd><strong>必写且具体</strong>，如 <code>Inquiry about Environmental Science Admission</code></dd></div>
-<div><dt>Cc: / Bcc:</dt><dd>抄送 / 密送</dd></div>
-</dl>
-<div class="letter">
-<div class="l-row"><span class="lbl">收件人</span>To: admissions@greenfield.edu</div>
-<div class="l-row"><span class="lbl">主题</span>Subject: Inquiry about Environmental Science Admission</div>
-<div class="l-row" style="margin-top:10px"><span class="lbl">称呼</span>Dear Ms. Carter,</div>
-<p class="l-para"><span class="lbl">正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. Could you please send me an application form and information about scholarships?</p>
-<p class="l-para">Please find attached my transcript. Thank you for your time and assistance.</p>
-<p class="l-close"><span class="lbl">敬语</span>Yours sincerely,</p>
-<p class="l-sign"><span class="lbl">签名</span>Li Ming</p>
-</div>
-</div>
-
-<h2 id="compare">九、格式对照</h2>
-<div class="card">
-<h3>四种书面信件格式</h3>
+<p>开头都有「寄件人地址 + 收件人地址 + 邮编」，<strong>四种版式的区别在于：寄信人地址/日期/敬语/签名靠左还是靠右、正文段首缩不缩进</strong>。回忆一下卷面上的样子，对照下表即可锁定：</p>
 <div class="fmt-grid">
-<div class="fmt"><h4>齐头式 Block</h4><ul><li>寄信人地址、日期：<strong>左</strong></li><li>收信人地址、称呼：<strong>左</strong></li><li>正文段落：<strong>不缩进</strong></li><li>敬语、签名：<strong>左</strong></li><li>商务 / 考试首选</li></ul></div>
+<div class="fmt pick"><h4>齐头式 Block（考试首选）</h4><ul><li>寄信人地址、日期：<strong>左</strong></li><li>收信人地址、称呼：<strong>左</strong></li><li>正文段落：<strong>不缩进</strong></li><li>敬语、签名：<strong>左</strong></li><li>最容易写对，拿不准就用它</li></ul></div>
 <div class="fmt"><h4>半齐头式 Semi-block</h4><ul><li>寄信人地址、日期：<strong>左</strong></li><li>收信人地址、称呼：<strong>左</strong></li><li>正文段落：<span class="hi">缩进</span></li><li>敬语、签名：<strong>左</strong></li></ul></div>
 <div class="fmt"><h4>改良齐头式 Modified Block</h4><ul><li>寄信人地址、日期：<span class="hi">右</span></li><li>收信人地址、称呼：<strong>左</strong></li><li>正文段落：<strong>不缩进</strong></li><li>敬语、签名：<span class="hi">右</span></li></ul></div>
 <div class="fmt"><h4>缩进式 Indented</h4><ul><li>寄信人地址、日期：<span class="hi">右</span></li><li>收信人地址、称呼：<strong>左</strong></li><li>正文段落：<span class="hi">缩进</span></li><li>敬语、签名：<span class="hi">右</span></li></ul></div>
 </div>
-<h3 style="margin-top:18px">Memo / Note / Letter / Email 区分</h3>
+<p class="note">速记：左/右看「寄信人地址、日期、敬语、签名」四项（全左 = Block / Semi-block，全右 = Modified / Indented）；缩进看正文（缩进 = Semi-block / Indented，不缩进 = Block / Modified）。</p>
+</div>
+
+<h2 id="block">四、书面格式 1：齐头式（Block Format）</h2>
+<div class="card">
+<p><span class="tag">全左对齐 · 不缩进 · 考试首选</span></p>
+<div class="letter">
+<div class="l-block"><p><span class="lbl">① 寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">② 日期</span>October 24, 2026</p></div>
+<div class="l-block"><p><span class="lbl">③ 收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">④ 称呼</span>Dear Ms. Carter,</p></div>
+<p class="l-para"><span class="lbl">⑤ 正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
+<p class="l-para">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
+<p class="l-para">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
+<p class="l-close"><span class="lbl">⑥ 敬语</span>Yours sincerely,</p>
+<p class="l-sign"><span class="lbl">⑦ 签名</span>Li Ming</p>
+</div>
+</div>
+
+<h2 id="semiblock">五、书面格式 2：半齐头式（Semi-block Format）</h2>
+<div class="card">
+<p><span class="tag">全左对齐 + 正文每段首行缩进</span></p>
+<p>与齐头式唯一区别：正文各段首行缩进约 5 个空格；其余全部左对齐。</p>
+<div class="letter">
+<div class="l-block"><p><span class="lbl">① 寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">② 日期</span>October 24, 2026</p></div>
+<div class="l-block"><p><span class="lbl">③ 收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">④ 称呼</span>Dear Ms. Carter,</p></div>
+<p class="l-para indent"><span class="lbl">⑤ 正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
+<p class="l-para indent">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
+<p class="l-para indent">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
+<p class="l-close"><span class="lbl">⑥ 敬语</span>Yours sincerely,</p>
+<p class="l-sign"><span class="lbl">⑦ 签名</span>Li Ming</p>
+</div>
+</div>
+
+<h2 id="modified">六、书面格式 3：改良齐头式（Modified Block Format）</h2>
+<div class="card">
+<p><span class="tag">寄信人地址、日期、敬语、签名右对齐</span></p>
+<p>收信人地址、称呼、正文左对齐，段落不缩进。</p>
+<div class="letter">
+<div class="l-block right"><p><span class="lbl">① 寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
+<div class="l-block right"><p><span class="lbl">② 日期</span>October 24, 2026</p></div>
+<div class="l-block"><p><span class="lbl">③ 收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">④ 称呼</span>Dear Ms. Carter,</p></div>
+<p class="l-para"><span class="lbl">⑤ 正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
+<p class="l-para">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
+<p class="l-para">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
+<p class="l-close right"><span class="lbl">⑥ 敬语</span>Yours sincerely,</p>
+<p class="l-sign right"><span class="lbl">⑦ 签名</span>Li Ming</p>
+</div>
+<p class="note">手机端自动改为左对齐 + 行标签；卷面书写时这四项靠右。</p>
+</div>
+
+<h2 id="indented">七、书面格式 4：缩进式 / 传统式（Indented Format）</h2>
+<div class="card">
+<p><span class="tag">寄信人地址、日期、敬语、签名右对齐 + 正文缩进</span></p>
+<p>收信人地址、称呼左对齐；正文每段首行缩进约 5 个空格。</p>
+<div class="letter">
+<div class="l-block right"><p><span class="lbl">① 寄信人地址</span>123 Maple Street<br>Springfield, IL 62704<br>USA</p></div>
+<div class="l-block right"><p><span class="lbl">② 日期</span>October 24, 2026</p></div>
+<div class="l-block"><p><span class="lbl">③ 收信人地址</span>Ms. Jane Carter<br>Admissions Office<br>Greenfield University<br>500 College Avenue<br>Boston, MA 02115<br>USA</p></div>
+<div class="l-block"><p><span class="lbl">④ 称呼</span>Dear Ms. Carter,</p></div>
+<p class="l-para indent"><span class="lbl">⑤ 正文</span>I am writing to inquire about the admission requirements for the undergraduate program in Environmental Science. I will graduate from high school next June and am particularly interested in your department's field research courses.</p>
+<p class="l-para indent">Could you please send me an application form and information about scholarships for international students? I would also appreciate it if you could let me know the deadline for submission.</p>
+<p class="l-para indent">Thank you for your time and assistance. I look forward to hearing from you soon.</p>
+<p class="l-close right"><span class="lbl">⑥ 敬语</span>Yours sincerely,</p>
+<p class="l-sign right"><span class="lbl">⑦ 签名</span>Li Ming</p>
+</div>
+</div>
+
+<h2 id="other">八、其他常见体裁（与正式书信区分）</h2>
+<div class="card">
 <dl class="kv">
-<div><dt>Memo 备忘录</dt><dd>开头 <code>TO / FROM / DATE / SUBJECT</code>；<strong>无称呼、无敬语</strong>；左对齐不缩进；正式书面内部沟通。<span class="hi">重点掌握</span></dd></div>
-<div><dt>Note 便条</dt><dd>日期 + <code>Dear …,</code> + 简短正文 + 落款；无完整地址；私人、临时留言</dd></div>
-<div><dt>Letter 信件</dt><dd>寄信人地址 + 日期 + 收信人地址 + 称呼 + 正文 + 敬语 + 签名；四种对齐版式</dd></div>
-<div><dt>Email 电子邮件</dt><dd><code>To / From / Subject</code> 表头 + 简短正文；左对齐，不写寄信人地址</dd></div>
+<div><dt>Email 电子邮件</dt><dd>表头 <code>To / From / Subject</code> 代替双地址；正文左对齐、不缩进、更简洁，无邮编地址块。</dd></div>
+<div><dt>Note 便条</dt><dd>日期 + <code>Dear …,</code> + 简短正文 + 落款；无完整地址和敬语。</dd></div>
+<div><dt>Memo 备忘录</dt><dd>开头并列 <code>TO / FROM / DATE / SUBJECT</code>（只写人名职位，<strong>不写街道和邮编</strong>），无称呼无敬语 —— <strong>不是你要考的那种</strong>。</dd></div>
 </dl>
-<h3 style="margin-top:18px">称呼与敬语搭配（易扣分）</h3>
+<h3>称呼与敬语搭配（易扣分）</h3>
 <ul>
-<li>不知姓名（<code>Dear Sir or Madam,</code> / <code>Dear Sir,</code>）→ 英式 <code>Yours faithfully,</code>；美式 <code>Sincerely,</code></li>
+<li>不知姓名（<code>Dear Sir or Madam,</code>）→ 英式 <code>Yours faithfully,</code>；美式 <code>Sincerely,</code></li>
 <li>知道姓名（<code>Dear Mr. Smith,</code> / <code>Dear Ms. Carter,</code>）→ <code>Yours sincerely,</code> / <code>Sincerely,</code></li>
 <li>熟人（<code>Dear Tom,</code>）→ <code>Best regards,</code> / <code>Yours,</code> / <code>Love,</code></li>
 </ul>
